@@ -2097,8 +2097,10 @@ class HermesCLI:
                 "credential_pool": getattr(self, "_credential_pool", None),
             }
             effective_model = model_override or self.model
+            max_tokens = CLI_CONFIG["model"].get("max_tokens")
             self.agent = AIAgent(
                 model=effective_model,
+                max_tokens=max_tokens,
                 api_key=runtime.get("api_key"),
                 base_url=runtime.get("base_url"),
                 provider=runtime.get("provider"),
